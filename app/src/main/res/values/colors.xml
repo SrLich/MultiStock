@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colores principales de MultiStock -->
+    <color name="primary">#2196F3</color>
+    <color name="primary_dark">#1976D2</color>
+    <color name="primary_light">#BBDEFB</color>
+    <color name="accent">#FF9800</color>
+
+    <!-- Colores de fondo -->
+    <color name="background">#FFFFFF</color>
+    <color name="background_gray">#F5F5F5</color>
+
+    <!-- Colores de texto -->
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="text_hint">#BDBDBD</color>
+
+    <!-- Colores de estado -->
+    <color name="success">#4CAF50</color>
+    <color name="warning">#FF9800</color>
+    <color name="error">#F44336</color>
+    <color name="info">#2196F3</color>
+
+    <!-- Colores básicos -->
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="gray">#9E9E9E</color>
+    <color name="gray_light">#E0E0E0</color>
+
+    <!-- Colores de botones -->
+    <color name="button_primary">#2196F3</color>
+    <color name="button_secondary">#757575</color>
+    <color name="button_disabled">#BDBDBD</color>
+
+    <!-- Fondos de alertas de stock -->
+    <color name="stock_bajo_bg">#FFF3E0</color>
+    <color name="stock_critico_bg">#FFEBEE</color>
+    <color name="stock_sin_stock_bg">#FAFAFA</color>
+
+    <!-- Fondos de botones de acción rápida -->
+    <color name="entrada_bg">#E8F5E9</color>
+    <color name="salida_bg">#E3F2FD</color>
+    <color name="producto_bg">#FFF8E1</color>
+
+    <!-- BottomNav selector (definido en drawable/bottom_nav_color.xml) -->
+    <!-- Usado como referencia desde bottom_nav_color selector -->
+    <color name="bottom_nav_selected">#2196F3</color>
+    <color name="bottom_nav_unselected">#9E9E9E</color>
+
+    <!-- Colores de estado de la app -->
+    <color name="colorPrimary">#2196F3</color>
+    <color name="colorPrimaryDark">#1976D2</color>
+    <color name="colorAccent">#FF9800</color>
+
+    <!-- Colores de movimientos -->
+    <color name="entrada_text">#4CAF50</color>
+    <color name="salida_text">#2196F3</color>
+
+    <!-- Card fondos -->
+    <color name="card_background">#FFFFFF</color>
+
+    <color name="divider">#E0E0E0</color>
+</resources>

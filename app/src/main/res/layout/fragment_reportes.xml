@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingStart="16dp" android:paddingEnd="16dp"
+        android:paddingTop="16dp" android:paddingBottom="80dp">
+
+        <!-- Spinner período -->
+        <Spinner android:id="@+id/spinnerPeriodo"
+            android:layout_width="match_parent" android:layout_height="48dp"
+            android:background="@drawable/bg_spinner" android:layout_marginBottom="12dp"/>
+
+        <!-- Tipo de reporte -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="📋  TIPO DE REPORTE"
+            android:textSize="13sp" android:textStyle="bold" android:textColor="@color/primary"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- ✅ Botones en 2 filas para que no se corten -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="6dp">
+            <Button android:id="@+id/btnReporteVentas"
+                android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1"
+                android:layout_marginEnd="4dp" android:text="💰 Ventas"
+                android:textSize="12sp" android:textAllCaps="false"
+                android:backgroundTint="@color/white" android:textColor="@color/primary"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+            <Button android:id="@+id/btnReporteCompras"
+                android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1"
+                android:layout_marginStart="4dp" android:text="💸 Compras"
+                android:textSize="12sp" android:textAllCaps="false"
+                android:backgroundTint="@color/white" android:textColor="@color/primary"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="12dp">
+            <Button android:id="@+id/btnReporteGanancias"
+                android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1"
+                android:layout_marginEnd="4dp" android:text="💎 Ganancias"
+                android:textSize="12sp" android:textAllCaps="false"
+                android:backgroundTint="@color/white" android:textColor="@color/primary"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+            <Button android:id="@+id/btnReporteInventario"
+                android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1"
+                android:layout_marginStart="4dp" android:text="📦 Inventario"
+                android:textSize="12sp" android:textAllCaps="false"
+                android:backgroundTint="@color/white" android:textColor="@color/primary"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+        </LinearLayout>
+
+        <!-- ✅ Botones exportar (aparecen cuando hay datos de un reporte específico) -->
+        <LinearLayout android:id="@+id/layoutBotonesExportar"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="16dp"
+            android:visibility="gone">
+            <Button android:id="@+id/btnExportarPdf"
+                android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1"
+                android:layout_marginEnd="4dp" android:text="📄 Exportar PDF"
+                android:textSize="12sp" android:textAllCaps="false"
+                android:backgroundTint="#E53935" android:textColor="@color/white"/>
+            <Button android:id="@+id/btnExportarExcel"
+                android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1"
+                android:layout_marginStart="4dp" android:text="📊 Exportar Excel (CSV)"
+                android:textSize="12sp" android:textAllCaps="false"
+                android:backgroundTint="#2E7D32" android:textColor="@color/white"/>
+        </LinearLayout>
+
+        <ProgressBar android:id="@+id/progressReportes"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:visibility="gone" android:layout_marginBottom="8dp"/>
+
+        <!-- RESUMEN FINANCIERO -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="💰  RESUMEN FINANCIERO"
+            android:textSize="14sp" android:textStyle="bold" android:textColor="@color/primary"
+            android:layout_marginBottom="8dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="20dp">
+            <androidx.cardview.widget.CardView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginEnd="4dp" app:cardCornerRadius="12dp" app:cardElevation="3dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:gravity="center" android:padding="10dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💵" android:textSize="20sp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="INGRESOS" android:textSize="10sp" android:textColor="@color/text_secondary" android:textStyle="bold"/>
+                    <TextView android:id="@+id/tvIngresos" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="$0" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/success" android:layout_marginTop="4dp"/>
+                    <TextView android:id="@+id/tvPctIngresos" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="+0.0%" android:textSize="10sp" android:layout_marginTop="2dp"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+            <androidx.cardview.widget.CardView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginStart="4dp" android:layout_marginEnd="4dp"
+                app:cardCornerRadius="12dp" app:cardElevation="3dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:gravity="center" android:padding="10dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💸" android:textSize="20sp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="EGRESOS" android:textSize="10sp" android:textColor="@color/text_secondary" android:textStyle="bold"/>
+                    <TextView android:id="@+id/tvEgresos" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="$0" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/error" android:layout_marginTop="4dp"/>
+                    <TextView android:id="@+id/tvPctEgresos" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="+0.0%" android:textSize="10sp" android:layout_marginTop="2dp"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+            <androidx.cardview.widget.CardView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginStart="4dp"
+                app:cardCornerRadius="12dp" app:cardElevation="3dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:gravity="center" android:padding="10dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💎" android:textSize="20sp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="GANANCIA" android:textSize="10sp" android:textColor="@color/text_secondary" android:textStyle="bold"/>
+                    <TextView android:id="@+id/tvGanancia" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="$0" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/primary" android:layout_marginTop="4dp"/>
+                    <TextView android:id="@+id/tvMargen" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0%" android:textSize="10sp" android:textColor="@color/text_secondary" android:layout_marginTop="2dp"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+        <TextView android:id="@+id/tvPctGanancia" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="+0.0% vs período anterior"
+            android:textSize="12sp" android:layout_marginTop="-16dp" android:layout_marginBottom="20dp"/>
+
+        <!-- GRÁFICA -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="📈  VENTAS ÚLTIMOS 7 DÍAS"
+            android:textSize="14sp" android:textStyle="bold" android:textColor="@color/primary"
+            android:layout_marginBottom="8dp"/>
+        <androidx.cardview.widget.CardView android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginBottom="20dp"
+            app:cardCornerRadius="12dp" app:cardElevation="3dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="12dp">
+                <LinearLayout android:id="@+id/layoutGrafica"
+                    android:layout_width="match_parent" android:layout_height="120dp"
+                    android:orientation="horizontal" android:gravity="bottom" android:baselineAligned="false"/>
+                <TextView android:id="@+id/tvGraficaVacia"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Sin ventas en este período" android:gravity="center"
+                    android:textSize="13sp" android:textColor="@color/text_secondary"
+                    android:padding="16dp" android:visibility="gone"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- TOP PRODUCTOS -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="🏆  TOP 5 PRODUCTOS MÁS VENDIDOS"
+            android:textSize="14sp" android:textStyle="bold" android:textColor="@color/primary"
+            android:layout_marginBottom="8dp"/>
+        <androidx.cardview.widget.CardView android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginBottom="20dp"
+            app:cardCornerRadius="12dp" app:cardElevation="3dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="12dp">
+                <LinearLayout android:id="@+id/layoutTopProductos"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+                <TextView android:id="@+id/tvSinTopProductos"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Sin ventas en este período" android:gravity="center"
+                    android:textSize="13sp" android:textColor="@color/text_secondary"
+                    android:padding="16dp" android:visibility="gone"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- VENTAS POR CATEGORÍA -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="📊  VENTAS POR CATEGORÍA"
+            android:textSize="14sp" android:textStyle="bold" android:textColor="@color/primary"
+            android:layout_marginBottom="8dp"/>
+        <androidx.cardview.widget.CardView android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginBottom="20dp"
+            app:cardCornerRadius="12dp" app:cardElevation="3dp">
+            <LinearLayout android:id="@+id/layoutCategorias"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="12dp"/>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ══ SECCIÓN VENTAS ════════════════════════════════════════ -->
+        <LinearLayout android:id="@+id/layoutSeccionVentas"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:visibility="gone">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="💰  DETALLE DE VENTAS" android:textSize="14sp" android:textStyle="bold"
+                android:textColor="@color/primary" android:layout_marginBottom="8dp"/>
+            <androidx.cardview.widget.CardView android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+                app:cardCornerRadius="12dp" app:cardElevation="3dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+                    <TextView android:id="@+id/tvVentasTotal" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="24sp" android:textStyle="bold" android:textColor="@color/success" android:layout_marginBottom="6dp"/>
+                    <TextView android:id="@+id/tvVentasTrans" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/text_secondary" android:layout_marginBottom="2dp"/>
+                    <TextView android:id="@+id/tvVentasTicket" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/text_secondary" android:layout_marginBottom="2dp"/>
+                    <TextView android:id="@+id/tvVentasUnidades" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/text_secondary"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🏆  TOP PRODUCTOS" android:textSize="13sp" android:textStyle="bold" android:textColor="@color/primary" android:layout_marginBottom="6dp"/>
+            <androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" app:cardCornerRadius="12dp" app:cardElevation="3dp">
+                <LinearLayout android:id="@+id/layoutTopVentas" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp"/>
+            </androidx.cardview.widget.CardView>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📊  POR CATEGORÍA" android:textSize="13sp" android:textStyle="bold" android:textColor="@color/primary" android:layout_marginBottom="6dp"/>
+            <androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" app:cardCornerRadius="12dp" app:cardElevation="3dp">
+                <LinearLayout android:id="@+id/layoutCatVentas" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp"/>
+            </androidx.cardview.widget.CardView>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="👤  POR EMPLEADO" android:textSize="13sp" android:textStyle="bold" android:textColor="@color/primary" android:layout_marginBottom="6dp"/>
+            <androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" app:cardCornerRadius="12dp" app:cardElevation="3dp">
+                <LinearLayout android:id="@+id/layoutEmpleadoVentas" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp"/>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+
+        <!-- ══ SECCIÓN COMPRAS ═══════════════════════════════════════ -->
+        <LinearLayout android:id="@+id/layoutSeccionCompras"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:visibility="gone">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💸  DETALLE DE COMPRAS" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/primary" android:layout_marginBottom="8dp"/>
+            <androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" app:cardCornerRadius="12dp" app:cardElevation="3dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                    <TextView android:id="@+id/tvComprasTotal" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="24sp" android:textStyle="bold" android:textColor="@color/error" android:layout_marginBottom="6dp"/>
+                    <TextView android:id="@+id/tvComprasNum" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/text_secondary" android:layout_marginBottom="2dp"/>
+                    <TextView android:id="@+id/tvComprasPromedio" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/text_secondary" android:layout_marginBottom="2dp"/>
+                    <TextView android:id="@+id/tvComprasUnidades" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/text_secondary"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🚚  POR PROVEEDOR" android:textSize="13sp" android:textStyle="bold" android:textColor="@color/primary" android:layout_marginBottom="6dp"/>
+            <androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" app:cardCornerRadius="12dp" app:cardElevation="3dp">
+                <LinearLayout android:id="@+id/layoutProveedoresReporte" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp"/>
+            </androidx.cardview.widget.CardView>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📦  PRODUCTOS MÁS COMPRADOS" android:textSize="13sp" android:textStyle="bold" android:textColor="@color/primary" android:layout_marginBottom="6dp"/>
+            <androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" app:cardCornerRadius="12dp" app:cardElevation="3dp">
+                <LinearLayout android:id="@+id/layoutMasComprados" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp"/>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+
+        <!-- ══ SECCIÓN GANANCIAS ═════════════════════════════════════ -->
+        <LinearLayout android:id="@+id/layoutSeccionGanancias"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:visibility="gone">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💎  DETALLE DE GANANCIAS" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/primary" android:layout_marginBottom="8dp"/>
+            <androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" app:cardCornerRadius="12dp" app:cardElevation="3dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                    <TextView android:id="@+id/tvGananciasIngresos" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/success" android:layout_marginBottom="4dp"/>
+                    <TextView android:id="@+id/tvGananciasCostos" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/error" android:layout_marginBottom="8dp"/>
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider" android:layout_marginBottom="8dp"/>
+                    <TextView android:id="@+id/tvGananciasNeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="24sp" android:textStyle="bold" android:layout_marginBottom="4dp"/>
+                    <TextView android:id="@+id/tvGananciasMargen" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/text_secondary"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🏆  PRODUCTOS MÁS RENTABLES" android:textSize="13sp" android:textStyle="bold" android:textColor="@color/primary" android:layout_marginBottom="6dp"/>
+            <androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" app:cardCornerRadius="12dp" app:cardElevation="3dp">
+                <LinearLayout android:id="@+id/layoutRentables" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp"/>
+            </androidx.cardview.widget.CardView>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📊  GANANCIA POR CATEGORÍA" android:textSize="13sp" android:textStyle="bold" android:textColor="@color/primary" android:layout_marginBottom="6dp"/>
+            <androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" app:cardCornerRadius="12dp" app:cardElevation="3dp">
+                <LinearLayout android:id="@+id/layoutGananciasCat" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp"/>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+
+        <!-- ══ SECCIÓN INVENTARIO ════════════════════════════════════ -->
+        <LinearLayout android:id="@+id/layoutSeccionInventario"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:visibility="gone">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📦  ESTADO DEL INVENTARIO" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/primary" android:layout_marginBottom="8dp"/>
+            <androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" app:cardCornerRadius="12dp" app:cardElevation="3dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                    <TextView android:id="@+id/tvInvTotal" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/primary" android:layout_marginBottom="4dp"/>
+                    <TextView android:id="@+id/tvInvValor" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textColor="@color/text_secondary" android:layout_marginBottom="12dp"/>
+                    <TextView android:id="@+id/tvInvNormal"   android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:layout_marginBottom="4dp"/>
+                    <TextView android:id="@+id/tvInvBajo"     android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:layout_marginBottom="4dp"/>
+                    <TextView android:id="@+id/tvInvCritico"  android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:layout_marginBottom="4dp"/>
+                    <TextView android:id="@+id/tvInvSinStock" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⚠️  STOCK BAJO / CRÍTICO" android:textSize="13sp" android:textStyle="bold" android:textColor="@color/warning" android:layout_marginBottom="6dp"/>
+            <androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" app:cardCornerRadius="12dp" app:cardElevation="3dp">
+                <LinearLayout android:id="@+id/layoutInvStockBajo" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp"/>
+            </androidx.cardview.widget.CardView>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📈  MAYOR ROTACIÓN (30 días)" android:textSize="13sp" android:textStyle="bold" android:textColor="@color/primary" android:layout_marginBottom="6dp"/>
+            <androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" app:cardCornerRadius="12dp" app:cardElevation="3dp">
+                <LinearLayout android:id="@+id/layoutInvRotacion" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp"/>
+            </androidx.cardview.widget.CardView>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🐌  MENOR ROTACIÓN (&gt;60 días)" android:textSize="13sp" android:textStyle="bold" android:textColor="@color/text_secondary" android:layout_marginBottom="6dp"/>
+            <androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" app:cardCornerRadius="12dp" app:cardElevation="3dp">
+                <LinearLayout android:id="@+id/layoutInvSinVentas" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp"/>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

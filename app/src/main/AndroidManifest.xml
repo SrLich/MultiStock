@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- PERMISOS -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MultiStock"
+        android:usesCleartextTraffic="true">
+
+        <!-- LOADING (Splash Screen) - LAUNCHER -->
+        <activity
+            android:name=".LoadingActivity"
+            android:exported="true"
+            android:theme="@style/Theme.MultiStock.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- START (Pantalla inicial) -->
+        <activity
+            android:name=".StartActivity"
+            android:exported="false"
+            android:theme="@style/Theme.MultiStock.NoActionBar" />
+
+        <!-- LOGIN -->
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false"
+            android:theme="@style/Theme.MultiStock.NoActionBar" />
+
+        <!-- SELECCIONAR TIPO DE USUARIO -->
+        <activity
+            android:name=".SelectUserTypeActivity"
+            android:exported="false"
+            android:theme="@style/Theme.MultiStock.NoActionBar" />
+
+        <!-- REGISTRO DUEÑO - PASO 1 -->
+        <activity
+            android:name=".RegisterOwnerStep1Activity"
+            android:exported="false"
+            android:theme="@style/Theme.MultiStock.NoActionBar" />
+
+        <!-- REGISTRO DUEÑO - PASO 2 -->
+        <activity
+            android:name=".RegisterOwnerStep2Activity"
+            android:exported="false"
+            android:theme="@style/Theme.MultiStock.NoActionBar" />
+
+        <!-- REGISTRO EMPLEADO - PASO 1 -->
+        <activity
+            android:name=".RegisterEmployeeStep1Activity"
+            android:exported="false"
+            android:theme="@style/Theme.MultiStock.NoActionBar" />
+
+        <!-- REGISTRO EMPLEADO - PASO 2 -->
+        <activity
+            android:name=".RegisterEmployeeStep2Activity"
+            android:exported="false"
+            android:theme="@style/Theme.MultiStock.NoActionBar" />
+
+        <!-- ÉXITO DUEÑO -->
+        <activity
+            android:name=".SuccessOwnerActivity"
+            android:exported="false"
+            android:theme="@style/Theme.MultiStock.NoActionBar" />
+
+        <!-- ÉXITO EMPLEADO -->
+        <activity
+            android:name=".SuccessEmployeeActivity"
+            android:exported="false"
+            android:theme="@style/Theme.MultiStock.NoActionBar" />
+
+        <!-- RECUPERAR CONTRASEÑA -->
+        <activity
+            android:name=".ForgotPasswordActivity"
+            android:exported="false"
+            android:theme="@style/Theme.MultiStock.NoActionBar" />
+
+        <!-- ── DASHBOARD PRINCIPAL ──────────────────────────────────── -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:theme="@style/Theme.MultiStock.NoActionBar"
+            android:launchMode="singleTop" />
+
+        <!-- ── PRODUCTOS ────────────────────────────────────────────── -->
+        <activity
+            android:name=".AddProductActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.MultiStock.NoActionBar"
+            android:parentActivityName=".MainActivity" />
+
+        <!-- MOVIMIENTOS  ← NUEVOS -->
+        <activity android:name=".RegisterEntryActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.MultiStock.NoActionBar"
+            android:parentActivityName=".MainActivity"/>
+
+        <activity android:name=".RegisterSaleActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.MultiStock.NoActionBar"
+            android:parentActivityName=".MainActivity"/>
+
+        <activity android:name=".CategoriasActivity" android:exported="false"
+            android:theme="@style/Theme.MultiStock.NoActionBar"
+            android:parentActivityName=".MainActivity"/>
+        <activity android:name=".ProveedoresActivity" android:exported="false"
+            android:theme="@style/Theme.MultiStock.NoActionBar"
+            android:parentActivityName=".MainActivity"/>
+
+        <activity android:name=".ProductDetailActivity" android:exported="false"
+            android:theme="@style/Theme.MultiStock.NoActionBar"
+            android:parentActivityName=".MainActivity"/>
+        <activity android:name=".EmpleadosActivity" android:exported="false"
+            android:theme="@style/Theme.MultiStock.NoActionBar"
+            android:parentActivityName=".MainActivity"/>
+
+        <activity android:name=".EditProductActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.MultiStock.NoActionBar"
+            android:parentActivityName=".MainActivity"/>
+
+        <activity android:name=".HistorialMovimientosActivity" android:exported="false"
+            android:theme="@style/Theme.MultiStock.NoActionBar"
+            android:parentActivityName=".MainActivity"/>
+        <activity android:name=".MovimientoDetalleActivity" android:exported="false"
+            android:theme="@style/Theme.MultiStock.NoActionBar"
+            android:parentActivityName=".HistorialMovimientosActivity"/>
+
+        <!-- Módulo Configuración / Perfil -->
+        <activity
+            android:name=".MiPerfilActivity"
+            android:label="Mi Perfil"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".CambiarContrasenaActivity"
+            android:label="Cambiar Contraseña"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".DatosNegocioActivity"
+            android:label="Datos del Negocio"
+            android:parentActivityName=".MainActivity" />
+    </application>
+
+</manifest>

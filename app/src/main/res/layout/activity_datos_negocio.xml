@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/primary"
+        app:titleTextColor="@color/white" />
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:visibility="gone"
+        style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+        android:indeterminate="true" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Información general -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="📋 INFORMACIÓN GENERAL"
+                android:textColor="@color/text_secondary" android:textSize="12sp"
+                android:textStyle="bold" android:letterSpacing="0.08" android:layout_marginBottom="8dp" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:hint="Nombre del negocio *">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etNombreNegocio"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="textCapWords" android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Tipo (no editable) -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:layout_marginBottom="12dp"
+                android:padding="12dp" android:background="#F5F5F5">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Tipo de negocio" android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+                <TextView android:id="@+id/tvTipoNegocio"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="—" android:textColor="@color/text_primary"
+                    android:textSize="15sp" android:textStyle="bold" android:layout_marginTop="2dp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="ℹ️ El tipo de negocio no se puede cambiar"
+                    android:textColor="@color/text_secondary" android:textSize="12sp"
+                    android:layout_marginTop="4dp" />
+            </LinearLayout>
+
+            <!-- Código del negocio (solo dueño) -->
+            <LinearLayout android:id="@+id/rowCodigo"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:layout_marginBottom="20dp"
+                android:padding="14dp" android:background="@color/white">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Código único del negocio"
+                    android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:layout_marginTop="4dp">
+                    <TextView android:id="@+id/tvCodigoNegocio"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="—"
+                        android:textColor="@color/primary" android:textSize="18sp"
+                        android:textStyle="bold" android:fontFamily="monospace" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="📋 Copiar"
+                        android:textColor="@color/primary" android:textSize="14sp" />
+                </LinearLayout>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="💡 Comparte este código con tus empleados"
+                    android:textColor="@color/text_secondary" android:textSize="12sp"
+                    android:layout_marginTop="4dp" />
+            </LinearLayout>
+
+            <!-- Contacto -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="📞 CONTACTO"
+                android:textColor="@color/text_secondary" android:textSize="12sp"
+                android:textStyle="bold" android:letterSpacing="0.08" android:layout_marginBottom="8dp" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:hint="Correo del negocio">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etEmailNegocio"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="textEmailAddress" android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:hint="Teléfono del negocio">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etTelefonoNegocio"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="phone" android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Dirección -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="📍 DIRECCIÓN"
+                android:textColor="@color/text_secondary" android:textSize="12sp"
+                android:textStyle="bold" android:letterSpacing="0.08" android:layout_marginBottom="8dp" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:hint="Dirección">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etDireccion"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="textMultiLine" android:lines="2" android:maxLines="3" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Fiscal -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="💼 INFORMACIÓN FISCAL"
+                android:textColor="@color/text_secondary" android:textSize="12sp"
+                android:textStyle="bold" android:letterSpacing="0.08" android:layout_marginBottom="8dp" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:hint="RFC">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etRfc"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="textCapCharacters" android:maxLines="1" android:maxLength="13" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Botones fijos -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:background="@color/white"
+        android:elevation="4dp">
+
+        <Button
+            android:id="@+id/btnCancelar"
+            android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
+            android:layout_marginEnd="8dp" android:text="Cancelar"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+        <Button
+            android:id="@+id/btnGuardar"
+            android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
+            android:layout_marginStart="8dp" android:text="Guardar Cambios"
+            android:backgroundTint="@color/primary" />
+
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,109 @@
+<resources>
+    <string name="app_name">MultiStock</string>
+
+    <!-- START ACTIVITY -->
+    <string name="welcome">Bienvenido a MultiStock</string>
+    <string name="tagline">Sistema de Gestión de Inventario</string>
+    <string name="btn_login">INICIAR SESIÓN</string>
+    <string name="btn_register">REGISTRARSE</string>
+    <string name="forgot_password">¿Olvidaste tu contraseña?</string>
+
+    <!-- LOGIN ACTIVITY -->
+    <string name="login_title">Iniciar Sesión</string>
+    <string name="email">Correo electrónico</string>
+    <string name="password">Contraseña</string>
+    <string name="remember_me">Recordarme</string>
+    <string name="accept_terms">Acepto términos y condiciones</string>
+    <string name="btn_continue">CONTINUAR</string>
+
+    <!-- SELECT USER TYPE -->
+    <string name="select_user_type_title">¿Qué tipo de usuario eres?</string>
+    <string name="owner_title">DUEÑO</string>
+    <string name="owner_subtitle">Quiero crear mi negocio</string>
+    <string name="employee_title">EMPLEADO</string>
+    <string name="employee_subtitle">Unirme a un negocio existente</string>
+
+    <!-- REGISTER OWNER STEP 1 -->
+    <string name="register_owner_step1_title">Registro - Datos Personales</string>
+    <string name="full_name">Nombre completo</string>
+    <string name="phone">Teléfono</string>
+    <string name="confirm_password">Confirmar contraseña</string>
+    <string name="step_1_of_2">Paso 1 de 2</string>
+
+    <!-- REGISTER OWNER STEP 2 -->
+    <string name="register_owner_step2_title">Registro - Datos del Negocio</string>
+    <string name="business_name">Nombre del negocio</string>
+    <string name="business_type">Tipo de negocio</string>
+    <string name="business_email">Email del negocio</string>
+    <string name="business_phone">Teléfono del negocio</string>
+    <string name="address">Dirección</string>
+    <string name="rfc">RFC (opcional)</string>
+    <string name="step_2_of_2">Paso 2 de 2</string>
+    <string name="btn_create_business">CREAR NEGOCIO</string>
+    <string name="btn_back">ATRÁS</string>
+
+    <!-- TIPOS DE NEGOCIO -->
+    <string name="type_abarrotes">Abarrotes</string>
+    <string name="type_joyeria">Joyería</string>
+    <string name="type_ferreteria">Ferretería</string>
+    <string name="type_papeleria">Papelería</string>
+    <string name="type_ropa">Ropa</string>
+    <string name="type_tecnologia">Tecnología</string>
+    <string name="type_otro">Otro</string>
+
+    <!-- Array para el Spinner de tipo de negocio (mismo orden que Constants.BUSINESS_TYPES) -->
+    <string-array name="business_types">
+        <item>Abarrotes</item>
+        <item>Joyería</item>
+        <item>Ferretería</item>
+        <item>Papelería</item>
+        <item>Ropa</item>
+        <item>Tecnología</item>
+        <item>Otro</item>
+    </string-array>
+
+    <!-- REGISTER EMPLOYEE STEP 1 -->
+    <string name="register_employee_step1_title">Unirse a Negocio</string>
+    <string name="business_code">Código del negocio</string>
+    <string name="business_code_hint">XXX-XXXXX</string>
+    <string name="btn_verify_code">VERIFICAR CÓDIGO</string>
+    <string name="joining_business">Te unirás a:</string>
+
+    <!-- REGISTER EMPLOYEE STEP 2 -->
+    <string name="register_employee_step2_title">Registro - Tus Datos</string>
+    <string name="btn_register_employee">REGISTRARME</string>
+
+    <!-- SUCCESS OWNER -->
+    <string name="success_owner_title">¡Éxito!</string>
+    <string name="business_created">Tu negocio ha sido creado</string>
+    <string name="your_role">Tu rol: Administrador</string>
+    <string name="business_code_label">Tu código de negocio es:</string>
+    <string name="share_code_tip">Comparte este código con tus empleados</string>
+    <string name="btn_copy_code">COPIAR CÓDIGO</string>
+    <string name="btn_go_dashboard">IR AL DASHBOARD</string>
+
+    <!-- SUCCESS EMPLOYEE -->
+    <string name="success_employee_title">¡Bienvenido!</string>
+    <string name="joined_business">Te has unido a:</string>
+    <string name="your_role_employee">Tu rol: Empleado</string>
+
+    <!-- FORGOT PASSWORD -->
+    <string name="forgot_password_title">Recuperar Contraseña</string>
+    <string name="enter_email">Ingresa tu correo electrónico</string>
+    <string name="btn_send_link">ENVIAR ENLACE</string>
+    <string name="remember_password">Recordé mi contraseña</string>
+
+    <!-- VALIDACIONES -->
+    <string name="error_empty_field">Este campo es obligatorio</string>
+    <string name="error_invalid_email">Correo electrónico inválido</string>
+    <string name="error_invalid_phone">Teléfono debe tener 10 dígitos</string>
+    <string name="error_password_mismatch">Las contraseñas no coinciden</string>
+    <string name="error_invalid_code">Código inválido (formato: XXX-XXXXX)</string>
+    <string name="error_terms">Debes aceptar los términos y condiciones</string>
+
+    <!-- MENSAJES -->
+    <string name="code_copied">Código copiado al portapapeles</string>
+    <string name="loading">Cargando...</string>
+    <string name="please_wait">Por favor espera...</string>
+
+</resources>

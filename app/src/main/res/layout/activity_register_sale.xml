@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content">
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+            android:background="@color/primary"
+            app:navigationIcon="@drawable/ic_arrow_back"
+            app:title="📤 Registrar Salida (Venta)"
+            app:titleTextColor="@color/white"/>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+
+            <!-- Folio -->
+            <androidx.cardview.widget.CardView android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginBottom="16dp"
+                app:cardCornerRadius="10dp" app:cardBackgroundColor="#E3F2FD">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:padding="12dp" android:gravity="center_vertical">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="Folio:"
+                        android:textSize="13sp" android:textColor="@color/text_secondary"/>
+                    <TextView android:id="@+id/tvFolio" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="SAL---------"
+                        android:textSize="14sp" android:textStyle="bold" android:textColor="@color/primary"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- PRODUCTO -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="📦  PRODUCTO *" android:textSize="13sp" android:textStyle="bold"
+                android:textColor="@color/primary" android:layout_marginBottom="8dp"/>
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="🔍 Buscar por nombre o SKU..."
+                app:startIconDrawable="@drawable/ic_search" android:layout_marginBottom="8dp">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etBuscarProducto" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:inputType="text"
+                    android:imeOptions="actionSearch"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Card producto seleccionado -->
+            <androidx.cardview.widget.CardView android:id="@+id/cardProductoSeleccionado"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp" app:cardCornerRadius="10dp"
+                app:cardElevation="2dp" android:visibility="gone">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="12dp">
+                    <TextView android:id="@+id/tvNombreProductoSel" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:textSize="15sp"
+                        android:textStyle="bold" android:textColor="@color/text_primary"/>
+                    <TextView android:id="@+id/tvSkuProductoSel" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:textSize="12sp"
+                        android:textColor="@color/text_secondary" android:layout_marginTop="2dp"/>
+                    <TextView android:id="@+id/tvStockProductoSel" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:textSize="13sp"
+                        android:layout_marginTop="4dp"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- DETALLES DE VENTA -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="💰  DETALLES DE LA VENTA" android:textSize="13sp" android:textStyle="bold"
+                android:textColor="@color/primary" android:layout_marginBottom="8dp"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="8dp">
+                <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilCantidad"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginEnd="8dp" android:hint="Cantidad *">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/etCantidad"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:inputType="number" android:text="1"/>
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilPrecioUnitario"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:hint="Precio venta $" app:prefixText="$">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/etPrecioUnitario"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:inputType="numberDecimal"/>
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <androidx.cardview.widget.CardView android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginBottom="16dp"
+                app:cardCornerRadius="10dp" app:cardBackgroundColor="#E3F2FD">
+                <TextView android:id="@+id/tvTotalCalculado" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="💵  TOTAL: $0.00"
+                    android:textSize="18sp" android:textStyle="bold" android:textColor="@color/primary"
+                    android:gravity="center" android:padding="14dp"/>
+            </androidx.cardview.widget.CardView>
+
+            <!-- FECHA Y HORA -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="📅  FECHA Y HORA" android:textSize="13sp" android:textStyle="bold"
+                android:textColor="@color/primary" android:layout_marginBottom="8dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="12dp">
+                <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilFecha"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginEnd="8dp" android:hint="Fecha">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/etFecha"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:inputType="none" android:focusable="false"/>
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilHora"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:hint="Hora">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/etHora"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:inputType="none" android:focusable="false"/>
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Notas (opcional)" android:layout_marginBottom="16dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etNotas"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="textMultiLine" android:minLines="2"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Resumen -->
+            <androidx.cardview.widget.CardView android:id="@+id/cardResumen"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp" app:cardCornerRadius="10dp"
+                app:cardBackgroundColor="#F5F5F5" android:visibility="gone">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="12dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="ℹ️  RESUMEN" android:textSize="13sp" android:textStyle="bold"
+                        android:textColor="@color/primary" android:layout_marginBottom="6dp"/>
+                    <TextView android:id="@+id/tvResumen" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:textSize="13sp"
+                        android:textColor="@color/text_primary" android:lineSpacingMultiplier="1.5"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <ProgressBar android:id="@+id/progressGuardar" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_gravity="center"
+                android:visibility="gone" android:layout_marginBottom="8dp"/>
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnRegistrar"
+                android:layout_width="match_parent" android:layout_height="56dp"
+                android:text="✅  REGISTRAR VENTA" android:textSize="15sp" android:textStyle="bold"
+                app:backgroundTint="@color/primary" android:layout_marginBottom="8dp"/>
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCancelar"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent" android:layout_height="48dp"
+                android:text="Cancelar" android:textColor="@color/text_secondary"
+                app:backgroundTint="@color/white" android:layout_marginBottom="16dp"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
